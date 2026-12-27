@@ -1,0 +1,79 @@
+@import "tailwindcss" source(none);
+@source "../**/*.{ts,tsx}";
+@import "@fontsource-variable/commissioner";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-700.css";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Commissioner Variable", sans-serif;
+  
+  --color-mkt-bg: #15313D;
+  --color-mkt-section: #2F505E;
+  --color-mkt-active: #65A5C0;
+  --color-mkt-cta: #FFC789;
+  --color-mkt-accent: #4A2500;
+  --color-mkt-soft: #C6C6C6;
+  --color-mkt-surface: rgba(47, 80, 94, 0.4);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-mkt-bg);
+    color: white;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+.mkt-gradient-text {
+  background: linear-gradient(135deg, #FFC789 0%, #EAA861 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mkt-glass {
+  background: rgba(47, 80, 94, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(101, 165, 192, 0.2);
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+.mkt-floating-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.mkt-price {
+  background: linear-gradient(90deg, #ffc789, #65a5c0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #ffc789;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
